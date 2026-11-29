@@ -1,6 +1,10 @@
 #!/usr/bin/env bash
-# Measure test coverage with cargo-tarpaulin: `make test-coverage`.
-# Requires: cargo install cargo-tarpaulin
+# Measure test coverage with cargo-llvm-cov: `make test-coverage`.
+# Requires: cargo install cargo-llvm-cov --locked
+# Reports: ../target/coverage/html/index.html and ../target/coverage/cobertura.xml
 set -euo pipefail
 cd "$(dirname "$0")/../care-appointment-service"
-cargo tarpaulin --out Html --out Xml --output-dir ../target/coverage
+mkdir -p ../target/coverage
+cargo llvm-cov --html --output-dir ../target/coverage
+cargo llvm-cov report --cobertura --output-path ../target/coverage/cobertura.xml
+cargo llvm-cov report --summary-only

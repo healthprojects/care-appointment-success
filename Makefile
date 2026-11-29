@@ -17,7 +17,7 @@ test-benchmarks:
 	./bin/test-benchmarks
 
 ##
-# make test-coverage: Measure test coverage with cargo-tarpaulin.
+# make test-coverage: Measure test coverage with cargo-llvm-cov.
 ##
 .PHONY: test-coverage
 test-coverage:
